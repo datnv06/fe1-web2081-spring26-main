@@ -1,0 +1,22 @@
+<h2>Danh sách truyện</h2>
+
+@for (story of stories; track story.title;  let i = $index) {
+  <div class="story-card">
+  <h3>Tên truyện: {{ story.title }}</h3>
+
+  <p>Tác giả: {{ story.author }}</p>
+
+  <p>Lượt xem: {{ story.views }}</p>
+
+  <p>Năm phát hành: {{ story.year }}</p>
+
+  <p>Thể loại: {{ story.genre}}</p>
+
+  <img src="{{ story.image }}" alt="{{ story.title }}"/>
+
+  @if (story.views > 80000) {
+  <p>🔥 Truyện nổi bật</p>
+  }
+  <button (click)="handleClick(story.title)">Click me</button>
+</div>
+}

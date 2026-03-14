@@ -9,8 +9,8 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 })
 export class App {
   title = 'my-app'; // ko dung const hay let
-  fullName = 'hoadv21';
-  age: number = 10;
+  fullName = 'datnv06';
+  age: number = 20;
 
   // method: function
   sayHello() {
