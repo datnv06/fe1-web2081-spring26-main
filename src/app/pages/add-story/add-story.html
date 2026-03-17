@@ -1,0 +1,39 @@
+<h2>Thêm truyện tranh</h2>
+
+<form [formGroup]="addForm" (ngSubmit)="submitForm()">
+  <div>
+    <label>Tên truyện</label>
+    <input type="text" placeholder="Nhập tên truyện..." formControlName="name" />
+    <p class="error" *ngIf="addForm.get('name')?.touched && addForm.get('name')?.invalid">
+      Không được để trống
+    </p>
+  </div>
+
+  <div>
+    <label>Tác giả</label>
+    <input type="text" placeholder="Nhập tác giả..." formControlName="author" />
+    <p class="error" *ngIf="addForm.get('author')?.touched && addForm.get('author')?.invalid">
+      Không được để trống
+    </p>
+  </div>
+
+  <div>
+    <label>Giá</label>
+    <input type="number" formControlName="price" />
+    <p class="error" *ngIf="addForm.get('price')?.touched && addForm.get('price')?.invalid">
+      Giá phải >= 0
+    </p> 
+  </div>
+
+  <div>
+    <label>Thể loại</label>
+    <input type="" placeholder="Thể loại truyện..." formControlName="category" />
+  </div>
+
+  <div>
+    <label>Lượt xem</label>
+    <input type="number" formControlName="views" />
+  </div>
+
+  <button type="submit" [disabled]="addForm.invalid">Thêm truyện</button>
+</form>
