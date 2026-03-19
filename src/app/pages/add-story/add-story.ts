@@ -1,34 +1,61 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-add-story',
-  imports: [ReactiveFormsModule,CommonModule ],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './add-story.html',
   styleUrl: './add-story.css',
 })
 export class AddStory {
-  addForm: FormGroup;
 
-  constructor(private fb: FormBuilder) {
+  addForm: FormGroup;
+  loading = false;
+  error = '';
+  success = '';
+
+  constructor(
+    private fb: FormBuilder,
+    private http: HttpClient
+  ) {
+
     this.addForm = this.fb.group({
-      name: ['', Validators.required],          // bắt buộc
+      title: ['', Validators.required],
       author: [''],
-      price: [0, [Validators.required, Validators.min(1)]], // > 0
-      category: [''],
-      views: [0]
+      year: [''],
+      genre: [''],
+      views: ['']
     });
+
   }
 
   submitForm() {
+
     if (this.addForm.invalid) {
-      this.addForm.markAllAsTouched();
+      this.error = "Không được để trống";
       return;
     }
 
-    console.log(this.addForm.value);
-    alert('Thêm truyện thành công!');
-    this.addForm.reset();
+    this.loading = true;
+    this.error = '';
+    this.success = '';
+
+    const data = this.addForm.value;
+
+    this.http.post('http://localhost:3000/stories', data).subscribe({
+      next: () => {
+        this.loading = false;
+        this.success = 'Thêm truyện thành công';
+        this.addForm.reset();
+      },
+      error: () => {
+        this.loading = false;
+        this.error = 'Có lỗi xảy ra';
+      }
+    });
+
   }
+
 }

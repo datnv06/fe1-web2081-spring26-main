@@ -1,0 +1,23 @@
+{
+  "stories": [
+    {
+      "id": "1",
+      "title": "One Piece",
+      "author": "Oda",
+      "year": 1997,
+      "genre": "Phiêu lưu",
+      "views": 100000,
+      "image": "https://cdn.myanimelist.net/images/anime/6/73245.jpg"
+    },
+    {
+      "id": "2",
+      "title": "Naruto",
+      "author": "Masashi Kishimoto",
+      "year": 1999,
+      "genre": "Hành động",
+      "views": 90000,
+      "image": "https://cdn.myanimelist.net/images/anime/13/17405.jpg"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
